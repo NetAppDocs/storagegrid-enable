@@ -2,10 +2,10 @@
 sidebar: sidebar
 permalink: technical-reports/commvault-solution-overview.html
 keywords: Backup, on-premises, commvault, storagegrid, object, S3, WORM
-summary: Explore few use cases for StorageGRID configurations implemented by customers and NetApp IT.
+summary: "Review the tested Commvault and StorageGRID solution, including the ILM policy, hardware specifications, and software requirements used in the lab setup."
 ---
 
-= Tested solution overview
+= Tested Commvault and NetApp StorageGRID solution configuration
 :hardbreaks:
 :nofooter:
 :icons: font
@@ -13,11 +13,11 @@ summary: Explore few use cases for StorageGRID configurations implemented by cus
 :imagesdir: ../media/
 
 [.lead]
-The tested solution combines Commvault and NetApp solutions to make a powerful joint solution.
+The tested solution combines Commvault data protection software and NetApp StorageGRID object storage into a joint backup solution. Use the lab configuration as a reference when you plan your own deployment.
 
 == Solution setup 
 
-In the lab setup, the StorageGRID environment consisted of four NetApp StorageGRID SG5712 appliances, one virtual primary Admin node and one virtual Gateway node. The SG5712 appliance is the entry level option—a baseline configuration. Choosing higher performance appliance options such as the NetApp StorageGRID SG5760 or SG6060 can provide significant performance benefits. Consult your NetApp StorageGRID solution architect for sizing assistance.
+In the lab setup, the StorageGRID environment consisted of four NetApp StorageGRID SG5712 appliances, one virtual primary Admin node, and one virtual Gateway node. The SG5712 appliance is the entry-level option, a baseline configuration. Choosing higher-performance appliance options such as the NetApp StorageGRID SG5760 or SG6060 can provide significant performance benefits. Consult your NetApp StorageGRID solution architect for sizing assistance.
 
 For its data protection policy, StorageGRID uses an integrated lifecycle management (ILM) policy to manage and protect data. ILM rules are evaluated in a policy from top to bottom. We implemented the ILM policy shown in the following table:
 
@@ -33,7 +33,7 @@ The ILM 2 Copy rule is the default rule. The Erasure Coding 2+1 rule was applied
 
 == StorageGRID hardware specifications 
 
-The following table describes the NetApp StorageGRID hardware used in this testing. The StorageGRID SG5712 appliance with 10Gbps networking is the entry-level option and represents a baseline configuration. Optionally the SG5712 can be configured for 25Gbps networking.
+The StorageGRID SG5712 appliance with 10Gbps networking is the entry-level option and represents a baseline configuration. Optionally, the SG5712 can be configured for 25Gbps networking. The following table describes the NetApp StorageGRID hardware used in this testing:
 
 [cols="1a,1a,1a,1a,1a",options="header",]
 |===
@@ -45,9 +45,9 @@ Choosing higher-performance appliance options such as the NetApp StorageGRID SG5
 
 == Commvault and StorageGRID software requirements
 
-The following tables list the software requirements for the Commvault and NetApp StorageGRID software installed on VMware software for our testing. Four MediaAgent data transmission managers and one CommServe server were installed. In the test, 10Gbps networking was implemented for the VMware infrastructure. The following table 
+This section describes the Commvault and NetApp StorageGRID software installed on VMware for our testing. Four MediaAgent data transmission managers and one CommServe server were installed. In the test, 10Gbps networking was implemented for the VMware infrastructure.
 
-The following table lists Commvault software total system requirements:
+The following table lists the total system requirements for Commvault software:
 
 [cols="1a,1a,1a,1a,1a,1a",options="header",]
 |===
@@ -61,9 +61,9 @@ The following table lists Commvault software total system requirements:
 | | |DDB |2TB |8TB |200-80,000K
 |===
 
-In the test environment, one virtual primary Admin node and one virtual Gateway node were deployed on VMware on a NetApp E-Series E2812 storage array. Each node was on a separate server with the minimum production environment requirements described in the following table:
+In the test environment, one virtual primary Admin node and one virtual Gateway node were deployed on VMware on a NetApp E-Series E2812 storage array. Each node was on a separate server that met the minimum requirements for a production environment.
 
-The following table list requirements for StorageGRID virtual Admin nodes and Gateway nodes:
+The following table lists the requirements for StorageGRID virtual Admin nodes and Gateway nodes:
 
 [cols="1a,1a,1a,1a,1a",options="header",]
 |===
